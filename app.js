@@ -19,15 +19,39 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 })[char]);
 const byId = new Map(keywords.map((item) => [item.id, item]));
 const fieldById = new Map(fields.map((field) => [field.id, field]));
-const scenarioByField = new Map(scenarios.map((scenario) => [scenario.field, scenario]));
+const scenarioById = new Map(scenarios.map((scenario) => [scenario.id, scenario]));
+const scenarioGroups = fields.map((field) => ({
+  field, entries: scenarios.filter((scenario) => scenario.field === field.id)
+}));
+const practiceOrder = scenarioGroups.flatMap((group) => group.entries);
 const priorities = { 3: ["core", "매우 높음"], 2: ["high", "높음"], 1: ["normal", "보통"] };
 const pages = [["home", "홈", "home"], ["keywords", "키워드", "book"], ["review", "복습", "review"], ["practice", "PT 연습", "mic"]];
+const learningPaths = {
+  ai: ["ml", "training-inference", "transformer", "llm", "embeddings", "rag", "fine-tuning", "llm-eval"],
+  "ai-app": ["prompt-engineering", "agent", "mcp", "prompt-injection", "mlops"],
+  "ai-ethics": ["hallucination", "privacy", "bias", "explainability", "human-oversight", "ai-risk"],
+  security: ["cia", "authn-authz", "sessions-tokens", "tls", "xss", "csrf", "cors", "incident-response"]
+};
 const aliases = {
-  rag: "검색 증강 생성 검색증강생성 retrieval augmented generation 파인튜닝",
+  rag: "검색 증강 생성 검색증강생성 retrieval augmented generation",
   llm: "대규모 언어 모델 large language model",
   slm: "소형 언어 모델 small language model",
   mcp: "model context protocol 모델 컨텍스트 프로토콜",
   "zero-trust": "zero trust 제로트러스트",
+  ml: "machine learning deep learning 지도학습",
+  "training-inference": "training inference 추론 학습",
+  transformer: "transformer attention 트랜스포머 어텐션",
+  embeddings: "embedding vector search 벡터DB 벡터유사도",
+  "fine-tuning": "fine tuning 미세조정",
+  "llm-eval": "LLM evaluation 정밀도 재현율 precision recall",
+  "prompt-injection": "prompt injection 간접 프롬프트 인젝션 AI 보안",
+  "authn-authz": "authentication authorization 권한",
+  "mfa-passkey": "multi factor authentication passkey 다중인증 이중인증 2FA",
+  "sessions-tokens": "session token JWT cookie 로그인 로컬스토리지",
+  xss: "cross site scripting 크로스 사이트 스크립팅",
+  csrf: "cross site request forgery 사이트 간 요청 위조",
+  cors: "cross origin resource sharing SOP 교차 출처 리소스 공유",
+  "sql-injection": "SQL injection SQL 인젝션 prepared statement",
   autonomous: "od d odd 운행설계영역 self driving",
   "on-device": "로컬 추론 npu 온디바이스",
   etl: "elt extract transform load",
@@ -56,7 +80,7 @@ function loadState() {
       progress: saved?.progress ?? empty.progress,
       practice: saved?.practice ?? empty.practice,
       last: byId.has(saved?.last) ? saved.last : "",
-      lastScenario: scenarioByField.has(saved?.lastScenario) ? saved.lastScenario : ""
+      lastScenario: scenarioById.has(saved?.lastScenario) ? saved.lastScenario : ""
     };
   } catch {
     return empty;
@@ -128,7 +152,7 @@ function pageHead(label, title, description) {
 }
 
 function suggestedKeywords() {
-  const first = ["rag", "agv-amr", "etl"].map((id) => byId.get(id));
+  const first = ["rag", "authn-authz", "llm-eval"].map((id) => byId.get(id));
   const unseen = first.concat(keywords).filter((item) => !statusOf(item.id));
   unseen.sort((a, b) => b.priority - a.priority);
   const review = keywords.filter((item) => statusOf(item.id) === "review");
@@ -140,7 +164,7 @@ function renderHome() {
   const done = keywords.filter((item) => statusOf(item.id) === "done").length;
   const queued = keywords.filter((item) => statusOf(item.id) === "review").length;
   const recommended = suggestedKeywords();
-  const scenario = scenarioByField.get(state.lastScenario || recommended[0]?.field) ?? scenarios[0];
+  const scenario = scenarioById.get(state.lastScenario || recommended[0]?.field) ?? scenarios[0];
   const last = byId.get(state.last);
   const continueLink = last ? `#keyword/${last.id}` : "#keyword/rag";
   const continueText = last ? `${escape(last.title)} 이어서 보기` : "RAG부터 공부하기";
@@ -165,8 +189,20 @@ function renderHome() {
           ${panel("나의 학습 기록", `<div class="progress-line"><span>설명 완료</span><strong>${done} / ${keywords.length}</strong></div>
             <progress max="${keywords.length}" value="${done}" aria-label="설명 완료한 키워드"></progress>
             <a class="text-link" href="#review">복습 필요 ${queued}개 ${icon("arrow")}</a>`)}
-          ${panel("오늘의 PT 문제", `<p>${escape(scenario.title)}</p><a class="text-link" href="#practice/${scenario.field}">문제 풀기 ${icon("arrow")}</a>`, "practice-callout")}
+          ${panel("오늘의 PT 문제", `<p>${escape(scenario.title)}</p><a class="text-link" href="#practice/${scenario.id}">문제 풀기 ${icon("arrow")}</a>`, "practice-callout")}
         </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="focus-title">
+      <div class="section-head"><h2 id="focus-title">AI·정보보안 집중 학습</h2></div>
+      <div class="dashboard-grid">
+        ${panel("AI", `<p class="caption">모델 기초와 평가, 활용, 윤리까지 단계별로 학습</p>
+          <div class="actions"><a class="button" href="#keywords/ai">AI 핵심 원리</a>
+          <a class="button secondary" href="#keywords/ai-app">AI 응용</a>
+          <a class="button secondary" href="#keywords/ai-ethics">AI 윤리</a></div>`)}
+        ${panel("정보보안", `<p class="caption">인증·인가와 웹 보안부터 사고 대응까지</p>
+          <div class="actions"><a class="button" href="#keywords/security">보안 핵심 개념</a>
+          <a class="button secondary" href="#practice/web-enrollment">웹 서비스 보안 PT</a></div>`)}
       </div>
     </section>
     <section class="section" aria-labelledby="fields-title">
@@ -185,6 +221,7 @@ function normalize(value) {
 
 function renderKeywords(selectedField, view) {
   const current = fieldById.get(selectedField);
+  const path = current && learningPaths[current.id];
   main.innerHTML = `<div class="narrow">
     ${pageHead("키워드", current ? escape(current.title) : "키워드 탐색",
       current ? escape(current.description) : "분야를 펼치거나 용어를 검색해 학습 카드를 열어 보세요.")}
@@ -193,6 +230,9 @@ function renderKeywords(selectedField, view) {
       <a class="button ${view === "compare" ? "active" : "secondary"}" href="#compare" ${view === "compare" ? 'aria-current="page"' : ""}>기술 비교</a>
     </div>
     ${view === "compare" ? `<div class="stack">${comparisons.map((comparison) => compareDisclosure(comparison)).join("")}</div>` : `
+    ${path ? panel("핵심 학습 순서", `<ol class="learning-order">${path.map((id) =>
+      `<li><a class="text-link" href="#keyword/${id}">${escape(byId.get(id).title)}</a></li>`
+    ).join("")}</ol>`) : ""}
     <div class="controls">
       <label class="control" for="search">키워드 검색<input type="search" id="search" placeholder="예: RAG, 증강현실"></label>
       <label class="control" for="priority">우선순위<select id="priority"><option value="">모든 우선순위</option><option value="3">매우 높음</option><option value="2">높음</option><option value="1">보통</option></select></label>
@@ -216,7 +256,8 @@ function renderKeywords(selectedField, view) {
       return tokens.every((token) => haystack.includes(token)) && (!priority.value || item.priority === Number(priority.value));
     });
     count.textContent = `${matched.length}개 키워드`;
-    result.innerHTML = fields.map((field) => {
+    const orderedFields = current ? [current, ...fields.filter((field) => field !== current)] : fields;
+    result.innerHTML = orderedFields.map((field) => {
       const items = matched.filter((item) => item.field === field.id);
       if (!items.length) return "";
       const open = field.id === selectedField || active;
@@ -239,8 +280,9 @@ function renderKeyword(item) {
   const next = keywords[keywords.indexOf(item) + 1];
   const previous = keywords[keywords.indexOf(item) - 1];
   const linkedComparisons = comparisons.filter((comparison) => comparison.ids.includes(item.id));
-  const scenario = scenarios.find((entry) => entry.topicIds.includes(item.id) && entry.field === item.field)
-    ?? scenarioByField.get(item.field);
+  const relatedScenarios = scenarios.filter((entry) => entry.topicIds.includes(item.id));
+  const scenario = relatedScenarios.find((entry) => entry.field === item.field)
+    ?? relatedScenarios[0] ?? scenarioById.get(item.field);
   const related = [...new Set([
     ...linkedComparisons.flatMap((comparison) => comparison.ids),
     ...scenario.topicIds,
@@ -287,7 +329,7 @@ function renderKeyword(item) {
     ${linkedComparisons.map((comparison) => compareDisclosure(comparison, item.id)).join("")}
     ${disclosure("학습 자료 2개", `<ul class="source-list">${sourceItems}</ul>`)}
     ${related.length ? panel("연결해서 공부하기", topicLinks(related)) : ""}
-    ${panel("상황형 발표에 적용", `<p>${escape(scenario.title)}</p><a class="text-link" href="#practice/${scenario.field}">PT 연습 열기 ${icon("arrow")}</a>`, "practice-callout")}
+    ${panel("상황형 발표에 적용", `<p>${escape(scenario.title)}</p><a class="text-link" href="#practice/${scenario.id}">PT 연습 열기 ${icon("arrow")}</a>`, "practice-callout")}
     <div class="section-head">
       ${previous ? `<a class="text-link" href="#keyword/${previous.id}">${icon("back")}이전 키워드</a>` : "<span></span>"}
       ${next ? `<a class="text-link" href="#keyword/${next.id}">다음 키워드${icon("arrow")}</a>` : ""}
@@ -368,17 +410,19 @@ const checklist = [
   ["limits", "한계나 부작용과 대응책을 설명했다."]
 ];
 
-function renderPractice(fieldId) {
-  const scenario = scenarioByField.get(fieldId || state.lastScenario) ?? scenarios[0];
-  const field = fieldById.get(scenario.field);
-  const record = state.practice[scenario.field] ?? { notes: {}, checks: {} };
+function renderPractice(id) {
+  const scenario = scenarioById.get(id || state.lastScenario) ?? scenarios[0];
+  const record = state.practice[scenario.id] ?? { notes: {}, checks: {} };
   const notes = [
     ["problem", "문제 정의", "누가 어떤 어려움을 겪고 있나요?"],
     ["approach", "해결책", "어떤 기술을 어떤 과정으로 적용하나요?"],
     ["metric", "기대 효과", "효과를 무슨 지표로 확인하나요?"],
     ["limits", "한계와 대응", "무엇이 실패할 수 있고 어떻게 대응하나요?"]
   ];
-  const options = scenarios.map((entry) => `<option value="${entry.field}" ${entry.field === scenario.field ? "selected" : ""}>${escape(fieldById.get(entry.field).title)} · ${escape(entry.title)}</option>`).join("");
+  const options = scenarioGroups.map(({ field, entries }) => `<optgroup label="${escape(field.title)}">${entries
+    .map((entry) => `<option value="${entry.id}" ${entry.id === scenario.id ? "selected" : ""}>${escape(entry.title)}</option>`)
+    .join("")}</optgroup>`).join("");
+  const next = practiceOrder[(practiceOrder.indexOf(scenario) + 1) % practiceOrder.length];
   main.innerHTML = `<div class="narrow stack">
     ${pageHead("상황형 문제", "PT 연습", "문제를 읽고 발표 구조를 메모한 뒤, 타이머를 켜고 말해 보세요.")}
     <label class="control" for="scenario-select">연습 문제 선택<select id="scenario-select">${options}</select></label>
@@ -406,17 +450,17 @@ function renderPractice(fieldId) {
       disclosure(escape(followup.question), `<p>${escape(followup.answer)}</p>`)
     ).join("")}</div>
     ${panel("이 문제의 학습 카드", topicLinks(scenario.topicIds))}
-    <a href="#practice/${scenarios[(scenarios.indexOf(scenario) + 1) % scenarios.length].field}" class="text-link">다음 문제 ${icon("arrow")}</a>
+    <a href="#practice/${next.id}" class="text-link">다음 문제 ${icon("arrow")}</a>
   </div>`;
 
-  state.lastScenario = field.id;
+  state.lastScenario = scenario.id;
   saveState();
   main.querySelector("#scenario-select").addEventListener("change", (event) => {
     location.hash = `practice/${event.target.value}`;
   });
   for (const input of main.querySelectorAll("[data-note], [data-check]")) {
     input.addEventListener(input.type === "checkbox" ? "change" : "input", () => {
-      state.practice[field.id] = record;
+      state.practice[scenario.id] = record;
       if (input.dataset.note) record.notes[input.dataset.note] = input.value;
       else record.checks[input.dataset.check] = input.checked;
       const saved = saveState();
@@ -426,12 +470,12 @@ function renderPractice(fieldId) {
     });
   }
   if (!storageAvailable) main.querySelector("#notes-info").textContent = "이 브라우저에 기록을 저장할 수 없습니다.";
-  connectTimer(field.id);
+  connectTimer(scenario.id);
 }
 
-function connectTimer(fieldId) {
-  if (!timers.has(fieldId)) timers.set(fieldId, { duration: 180, remaining: 180, end: 0 });
-  const timer = timers.get(fieldId);
+function connectTimer(scenarioId) {
+  if (!timers.has(scenarioId)) timers.set(scenarioId, { duration: 180, remaining: 180, end: 0 });
+  const timer = timers.get(scenarioId);
   const display = main.querySelector("#timer-display");
   const stage = main.querySelector("#timer-stage");
   const toggle = main.querySelector("#timer-toggle");

@@ -109,6 +109,46 @@ ituNTN|ITU · 위성 무선 인터페이스|https://www.itu.int/rec/R-REC-M.2177
 gsfSCI|Green Software Foundation · 소프트웨어 탄소 집약도|https://sci.greensoftware.foundation/|전력·기기·처리량을 함께 고려하는 지표 계산법을 확인하세요.
 ieaEnergy|IEA · 에너지와 AI|https://www.iea.org/reports/energy-and-ai|AI의 전력 수요와 데이터센터 운영의 영향을 살펴보세요.
 doeGrid|미국 에너지부 · 스마트그리드|https://www.energy.gov/oe/grid-modernization-and-smart-grid|전력망에 자동화·계량·통신을 결합하는 목적을 확인하세요.
+googleML|Google · 머신러닝 집중 강의|https://developers.google.com/machine-learning/crash-course|학습·예측·검증의 역할과 모델을 고르는 기본 기준을 살펴보세요.
+googleNN|Google · 신경망|https://developers.google.com/machine-learning/crash-course/neural-networks|은닉층과 활성화 함수가 모델 표현을 바꾸는 방식을 읽어 보세요.
+googleAttention|Google Research · Attention Is All You Need|https://research.google/pubs/attention-is-all-you-need/|트랜스포머 논문의 기본 구조와 기여를 확인하세요.
+hfTransformer|Hugging Face · 트랜스포머의 동작|https://huggingface.co/learn/llm-course/chapter1/4|인코더와 디코더에서 어텐션을 사용하는 방법을 살펴보세요.
+hfTokenizer|Hugging Face · 토크나이저|https://huggingface.co/learn/llm-course/chapter6/1|문자열을 모델 입력에 사용하는 단위로 변환하는 이유를 알아보세요.
+googleEmb|Google · 임베딩|https://developers.google.com/machine-learning/crash-course/embeddings|입력을 벡터로 표현하면 검색과 유사도 계산에 왜 도움이 되는지 살펴보세요.
+hfFine|Hugging Face · 파인튜닝|https://huggingface.co/docs/transformers/main/training|사전학습된 모델을 새로운 과제에 맞추는 학습 단계를 확인하세요.
+openPrompt|OpenAI · 프롬프트 설계|https://developers.openai.com/api/docs/guides/prompt-engineering|요구·출력 형식·자료의 관계를 구조화하는 방법을 알아보세요.
+openOptimize|OpenAI · 모델 최적화|https://developers.openai.com/api/docs/guides/model-optimization|평가, 프롬프트 개선, 파인튜닝을 어떤 순서로 검토하는지 보세요.
+openEval|OpenAI · 평가 기반 프롬프트 개선|https://developers.openai.com/api/docs/guides/prompt-optimizer|대표 표본과 채점 기준으로 답변을 개선하는 기본 과정을 보세요.
+googleMetrics|Google · 정확도·정밀도·재현율|https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall|정밀도와 재현율의 분모, 임계값에 따른 차이를 확인하세요.
+googleFit|Google · 일반화와 과적합|https://developers.google.com/machine-learning/crash-course/overfitting|검증용 데이터와 과적합이 무엇인지 읽어 보세요.
+googleOps|Google Cloud · MLOps|https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning|모델과 데이터를 재현하고 평가한 뒤 배포하는 흐름을 확인하세요.
+googleMonitor|Google Cloud · 모델 모니터링|https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview|학습 데이터와 운영 입력의 분포 변화에 어떤 신호를 쓰는지 보세요.
+owaspLLM|OWASP · 프롬프트 인젝션|https://genai.owasp.org/llm2026/llm012026-prompt-injection/|도구 권한 제한, 입력 분리, 사람 검토 등 예방·완화 원칙을 확인하세요.
+nistExplain|NIST · 설명 가능한 AI의 네 원칙|https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence|설명이 이해 가능하고 근거에 충실해야 하는 이유를 보세요.
+nistCIA|NIST · 기밀성·무결성·가용성|https://csrc.nist.gov/glossary/term/confidentiality_integrity_availability|각 항목이 보호하는 목적을 구분해 읽어 보세요.
+nistCSF|NIST · 사이버보안 프레임워크|https://www.nist.gov/cyberframework|보호·탐지·대응·복구가 조직의 관리와 연결되는 방식을 보세요.
+owaspPassword|OWASP · 비밀번호 저장|https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html|솔트와 비밀번호 전용 해시를 사용해야 하는 이유를 확인하세요.
+mdnTLS|MDN · TLS|https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security|인증과 전송 보호의 범위를 살펴보세요.
+owaspTLS|OWASP · TLS 보호 구성|https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html|서비스의 HTTPS 설정에서 확인할 항목을 읽어 보세요.
+owaspAuthn|OWASP · 인증|https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html|신원 확인과 로그인 보호, 오류 처리 원칙을 살펴보세요.
+owaspAuthz|OWASP · 인가|https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html|기본 거부, 최소 권한, 자원별 검증 원칙을 확인하세요.
+nistAuthn|NIST · 인증 수단 관리|https://csrc.nist.gov/pubs/sp/800/63/B/4/final|인증 요소와 피싱 저항성, 복구를 각각 어떻게 다루는지 보세요.
+fidoPasskey|FIDO Alliance · 패스키|https://fidoalliance.org/passkeys/|서비스와 연결된 공개키 자격증명의 인증 방식을 살펴보세요.
+owaspSession|OWASP · 세션 관리|https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html|세션 발급, 쿠키 전송, 만료와 로그아웃의 역할을 확인하세요.
+ietfJWT|IETF · JWT 표준|https://www.rfc-editor.org/rfc/rfc7519|토큰 클레임과 무결성 보호 또는 암호화 적용 방식을 확인하세요.
+owaspXSS|OWASP · XSS 방어|https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html|문맥별 출력 처리와 안전한 DOM API를 중심으로 읽어 보세요.
+owaspCSRF|OWASP · CSRF 방어|https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html|CSRF 토큰과 SameSite 쿠키의 방어 범위를 비교하세요.
+mdnCookies|MDN · Set-Cookie|https://developer.mozilla.org/ko/docs/Web/HTTP/Reference/Headers/Set-Cookie|HttpOnly, Secure, SameSite가 각각 무엇을 제어하는지 보세요.
+mdnCORS|MDN · CORS|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS|단순 요청과 사전 요청, 자격 증명이 있는 요청을 구분해 읽어 보세요.
+mdnOrigin|MDN · 동일 출처 정책|https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy|출처를 결정하는 기준과 브라우저 제한 범위를 확인하세요.
+owaspSQL|OWASP · SQL 삽입 방어|https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html|파라미터 바인딩과 허용 목록, 최소 권한을 중심으로 읽어 보세요.
+awsIAM|AWS · IAM 보안 모범 사례|https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html|단기 자격증명과 역할별 최소 권한 관리 사례를 확인하세요.
+nistSSDF|NIST · 보안 개발 프레임워크|https://csrc.nist.gov/pubs/sp/800/218/final|개발·빌드·배포에서 소프트웨어 무결성을 보호하는 활동을 확인하세요.
+cisaSBOM|CISA · 오픈소스 공급망과 SBOM|https://www.cisa.gov/sites/default/files/2024-08/ESF_SECURING_THE_SOFTWARE_SUPPLY_CHAIN%20RECOMMENDED%20PRACTICES%20FOR%20MANAGING%20OPEN%20SOURCE%20SOFTWARE%20AND%20SOFTWARE%20BILL%20OF%20MATERIALS_508.pdf|SBOM이 공급망의 가시성을 확보하는 방식을 살펴보세요.
+owaspLogging|OWASP · 로깅|https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html|어떤 보안 이벤트를 기록하고 어떤 민감 정보를 제외해야 하는지 확인하세요.
+nistIncident|NIST · 사고 대응 권고|https://csrc.nist.gov/pubs/sp/800/61/r3/final|대응 준비, 사고 범위 확인, 영향 완화와 복구를 확인하세요.
+cisaDDoS|CISA · DDoS 대응 안내|https://www.cisa.gov/sites/default/files/publications/understanding-and-responding-to-ddos-attacks_508c.pdf|트래픽 급증에 대한 관측과 서비스 수준 대응을 읽어 보세요.
+awsShield|AWS · DDoS 대응 개요|https://aws.amazon.com/shield/|네트워크와 애플리케이션에서 가용성을 보호하는 방식을 보세요.
 `;
 const resources = Object.fromEntries(resourceCatalog.trim().split("\n").map((line) => {
   const [id, title, url, use] = line.split("|");
